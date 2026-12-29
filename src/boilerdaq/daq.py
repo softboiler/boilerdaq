@@ -712,7 +712,7 @@ class Writer:
         """
         # The ":" in ISO time strings is not supported by filenames
         file_time = self.time.isoformat(timespec="seconds").replace(":", "-")  # type: ignore
-        path = path.with_stem(f"{path.name}_{file_time}")
+        path = path.with_stem(f"{path.stem}_{file_time}")
         # Compose the fieldnames and first row of values
         sources = [f"{result.source.name} ({result.source.unit})" for result in results]
         fieldnames = ["time", *sources]
